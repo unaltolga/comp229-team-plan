@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>COMP229 Team Plan</title>
-<meta name="description" content="Who does what, and when, for Part 1 of our COMP229 cat booking project.">
+<title>COMP229 Team Plan, Part 2</title>
+<meta name="description" content="Who does what, and when, for Part 2 of our COMP229 cat booking project.">
 <meta name="robots" content="noindex">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -20,6 +20,7 @@
     --amber: #e3a008;
     --amber-ink: #3b2a00;
     --teal: #1f7a6b;
+    --red: #b42318;
     --past: #9aa6b6;
     --code-bg: #e4e9f0;
     --now-bg: rgba(31, 122, 107, 0.10);
@@ -37,6 +38,7 @@
       --amber: #f0b429;
       --amber-ink: #2a1d00;
       --teal: #4fc1a9;
+      --red: #f97066;
       --past: #5d6b80;
       --code-bg: #0e1520;
       --now-bg: rgba(79, 193, 169, 0.12);
@@ -71,6 +73,7 @@
   /* ---------- Header ---------- */
   header { padding-top: 2.5rem; }
   .lede { font-size: 1.2rem; margin-top: 0.9rem; max-width: 36rem; }
+  .warn { font-weight: 700; color: var(--red); }
   .clock { display: inline-block; margin-top: 0.25rem; padding: 0.35rem 0.75rem; border-radius: 999px; background: var(--card); border: 1px solid var(--line); font-weight: 700; font-variant-numeric: tabular-nums; }
 
   /* ---------- Name picker ---------- */
@@ -128,35 +131,7 @@
   .steps li.is-past .what { text-decoration: line-through; text-decoration-color: var(--past); }
   .steps li.is-next .when { color: var(--teal); }
   .pick-hint { color: var(--muted); }
-
-  /* ---------- Vote ---------- */
-  .ballot { list-style: none; margin: 0 0 1rem; padding: 0; }
-  .ballot li {
-    display: grid; grid-template-columns: 1fr auto auto; align-items: center; gap: 0.75rem;
-    padding: 0.65rem 0; border-top: 1px solid var(--line);
-  }
-  .ballot .opt { min-width: 0; }
-  .ballot .opt strong { display: block; font-family: "Bricolage Grotesque", system-ui, sans-serif; font-size: 1.15rem; }
-  .bar { display: block; height: 6px; margin-top: 0.35rem; border-radius: 3px; background: var(--teal); width: 0; transition: width 0.4s ease; }
-  .count { font-weight: 700; font-variant-numeric: tabular-nums; min-width: 3.2rem; text-align: right; }
-  .vote-link { font-size: 0.95rem; }
-  .actions { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; }
-  .button {
-    appearance: none; cursor: pointer; display: inline-block; text-decoration: none;
-    font: 700 1rem/1 "Atkinson Hyperlegible", system-ui, sans-serif;
-    padding: 0.75rem 1rem; border-radius: 10px;
-    background: var(--ink); color: var(--paper); border: 2px solid var(--ink);
-  }
-  .button.secondary { background: transparent; color: var(--ink); }
   .note { color: var(--muted); font-size: 0.95rem; }
-
-  /* ---------- Timeline ---------- */
-  .timeline { list-style: none; margin: 0; padding: 0; }
-  .timeline li { display: grid; grid-template-columns: 6.8rem 1fr; gap: 0.75rem; padding: 0.5rem 0; border-top: 1px solid var(--line); }
-  .timeline .when { font-weight: 700; font-variant-numeric: tabular-nums; }
-  .timeline li.is-past { color: var(--past); }
-  .timeline li.is-next .when { color: var(--teal); }
-  .timeline li.is-call .what::before { content: "Call: "; font-weight: 700; }
 
   /* ---------- Tables and lists ---------- */
   table { width: 100%; border-collapse: collapse; font-size: 0.98rem; }
@@ -167,6 +142,9 @@
   .check li { margin-bottom: 0.35rem; }
   ol.howto { padding-left: 1.3rem; }
   ol.howto li { margin-bottom: 0.4rem; }
+  .state { display: inline-block; padding: 0.05rem 0.5rem; border-radius: 999px; font-size: 0.8rem; font-weight: 700; white-space: nowrap; }
+  .state.ok { background: var(--teal); color: var(--card); }
+  .state.todo { background: var(--amber); color: var(--amber-ink); }
 
   /* ---------- Roadmap ---------- */
   .wrap.top { padding-bottom: 0; }
@@ -194,7 +172,6 @@
     line-height: 1.3;
   }
   .chip .t { display: block; font-size: 0.78rem; font-weight: 700; color: var(--muted); font-variant-numeric: tabular-nums; }
-  .chip.call { background: transparent; border: 1.5px dashed var(--teal); }
   .chip.key { background: var(--amber); border-color: var(--amber); color: var(--amber-ink); font-weight: 700; }
   .chip.key .t { color: var(--amber-ink); }
   .roadmap .is-now { background: var(--now-bg); }
@@ -215,11 +192,7 @@
     .ticket-body { padding: 1rem; }
     .steps li { grid-template-columns: 1.6rem 1fr; }
     .steps .what { grid-column: 2; }
-    .timeline li { grid-template-columns: 1fr; gap: 0; }
     td:first-child { white-space: normal; }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .bar { transition: none; }
   }
 </style>
 </head>
@@ -228,8 +201,9 @@
 
   <!-- Header: the deadline and our submit time -->
   <header>
-    <h1>Part 1 plan for Purrfect Stack</h1>
-    <p class="lede">Part 1 is due Saturday, November 14 at 6:36 pm. We submit at 5:00 pm so nothing is late (late work loses 20%). Live API: <a href="https://comp229-booking-system-application.onrender.com">comp229-booking-system-application.onrender.com</a></p>
+    <h1>Part 2 plan for Purrfect Stack</h1>
+    <p class="lede">Part 2, the final release, is due Saturday, December 12 at 11:59 pm (20% of the course). We submit at 6:00 pm so nothing is late (late work loses 20%).</p>
+    <p class="warn">If the frontend or the backend does not run, the whole team gets zero.</p>
     <p class="clock" id="clock" aria-live="polite">Loading time left</p>
   </header>
 
@@ -247,46 +221,44 @@
     </article>
   </section>
 
+  <!-- Where we are against the requirements -->
+  <section id="status" aria-labelledby="status-title">
+    <h2 id="status-title">What is done, what is missing</h2>
+    <p>Checked against the Group Project Requirements on December 5.</p>
+    <table>
+      <thead><tr><th>Requirement</th><th>State</th></tr></thead>
+      <tbody>
+        <tr><td>Sign up, log in, log out, profile page</td><td><span class="state ok">done</span></td></tr>
+        <tr><td>Booking form with title, notes, status, start and end</td><td><span class="state ok">done</span></td></tr>
+        <tr><td>Public availability for visitors without an account</td><td><span class="state ok">done</span></td></tr>
+        <tr><td>Edit only your own booking, cancel instead of delete</td><td><span class="state ok">done</span></td></tr>
+        <tr><td>Navbar, dashboard, status labels, Bootstrap</td><td><span class="state ok">done</span></td></tr>
+        <tr><td><strong>History (audit trail):</strong> who changed a booking, when, and a comment, visible to logged-in users. 10 marks</td><td><span class="state todo">Tolga, Gyubin</span></td></tr>
+        <tr><td><strong>Frontend live</strong> on a cloud host (we need the link)</td><td><span class="state todo">Yosuke</span></td></tr>
+        <tr><td>A username for every user</td><td><span class="state todo">Tolga, Gyubin</span></td></tr>
+        <tr><td>Student IDs in the file headers under <code>server/</code></td><td><span class="state todo">Yuhan</span></td></tr>
+        <tr><td>Images in their own folder (now loaded from Unsplash links)</td><td><span class="state todo">Juan</span></td></tr>
+        <tr><td>Unused files <code>client/js/app.js</code> and <code>client/js/dashboard.js</code></td><td><span class="state todo">Yosuke</span></td></tr>
+        <tr><td>README for the frontend and the backend</td><td><span class="state todo">Juan</span></td></tr>
+      </tbody>
+    </table>
+  </section>
+
   <!-- Workload: estimated hours left per member -->
   <section id="share" aria-labelledby="share-title">
     <h2 id="share-title">How the work is split</h2>
-    <p>Each of us has about 3 to 4 hours of Part 1 work left. Yosuke already built the whole backend, so his share from here is smaller; we balance again at the Part 2 kick-off.</p>
+    <p>Each of us has about 2.5 to 4 hours left. Gyubin already built the React frontend and Yosuke the backend, so their shares from here are smaller.</p>
     <table>
       <thead><tr><th>Member</th><th>Work left</th><th>Hours</th></tr></thead>
       <tbody>
-        <tr><td>Tolga</td><td>Name vote, logo, public endpoint PR, contract PDF, backlog PDF, submission</td><td>about 4</td></tr>
-        <tr><td>Gyubin</td><td>Postman PR, slides and endpoint demo in the video, YouTube upload</td><td>about 3.5</td></tr>
-        <tr><td>Yosuke</td><td>Render deploy, admin demo user, merging PRs, code walkthrough in the video (repo made public)</td><td>about 3.5</td></tr>
-        <tr><td>Juan</td><td>Contract draft, README PR, Jira update</td><td>about 3</td></tr>
-        <tr><td>Yuhan</td><td>Google Slides, file header PR, zip and link check</td><td>about 3</td></tr>
+        <tr><td>Tolga</td><td>History and username in the backend, final check, zips, submission</td><td>about 4</td></tr>
+        <tr><td>Gyubin</td><td>History list, comment field and username field in the frontend</td><td>about 3</td></tr>
+        <tr><td>Yuhan</td><td>Student IDs in the headers, full test of the live site</td><td>about 3</td></tr>
+        <tr><td>Yosuke</td><td>Frontend deploy, unused files, merging PRs</td><td>about 2.5</td></tr>
+        <tr><td>Juan</td><td>Images folder, README</td><td>about 2.5</td></tr>
       </tbody>
     </table>
-    <p class="note">Everyone also posts their details, signs the contract and has one commit of their own. Hours are estimates. Want a different task, or does your share feel too big? Say so in the chat by 6 pm today and we swap.</p>
-  </section>
-
-  <!-- Team name vote, counted from GitHub reactions -->
-  <section id="vote" aria-labelledby="vote-title">
-    <h2 id="vote-title">Team name: Purrfect Stack</h2>
-    <p>The name vote closed on Friday at 7:30 pm. Purrfect Stack won with 3 votes. That is a majority of our five, so a late vote cannot change it. The logo is in the group chat.</p>
-    <ol class="ballot" id="ballot">
-      <li><span class="opt"><strong>Purrfect Stack</strong><span class="bar" style="width:100%"></span></span><span class="count">3 votes</span></li>
-      <li><span class="opt"><strong>Paw Commit</strong><span class="bar" style="width:33.3%"></span></span><span class="count">1 vote</span></li>
-      <li><span class="opt"><strong>Nine Lives Dev</strong><span class="bar" style="width:0%"></span></span><span class="count">0 votes</span></li>
-      <li><span class="opt"><strong>Catalyst</strong><span class="bar" style="width:0%"></span></span><span class="count">0 votes</span></li>
-      <li><span class="opt"><strong>Code Whiskers</strong><span class="bar" style="width:0%"></span></span><span class="count">0 votes</span></li>
-    </ol>
-  </section>
-
-  <!-- Final check: written, in the group chat -->
-  <section id="meeting" aria-labelledby="meeting-title">
-    <h2 id="meeting-title">Final check: in the chat, no call</h2>
-    <p>We skip the Saturday call. A written check works for everyone, Juan included, and nobody has to be free at the same time. How it works:</p>
-    <ol class="howto">
-      <li>By Saturday 3:30 pm, post “done” in the group chat with your links or files. Juan posts his on Friday night.</li>
-      <li>At 4:00 pm, Tolga goes through “What we submit on Luminate” below and messages the owner of anything missing.</li>
-      <li>At 4:30 pm, Yuhan posts the zip after opening every link in a private window.</li>
-      <li>At 5:00 pm, Tolga submits.</li>
-    </ol>
+    <p class="note">Hours are estimates. Want a different task, or does your share feel too big? Say so in the group chat by Sunday 8 pm and we swap.</p>
   </section>
 </div>
 
@@ -302,60 +274,60 @@
       <thead>
         <tr>
           <th scope="col"><span class="sr-only">Member</span></th>
-          <th scope="col" data-from="2026-11-13T16:00:00-05:00" data-to="2026-11-13T18:00:00-05:00"><span class="phase">Kick-off</span><span class="range">Fri 4 to 6 pm</span><span class="badge"></span></th>
-          <th scope="col" data-from="2026-11-13T18:00:00-05:00" data-to="2026-11-14T09:00:00-05:00"><span class="phase">Evening</span><span class="range">Fri 6 to 10 pm</span><span class="badge"></span></th>
-          <th scope="col" data-from="2026-11-14T09:00:00-05:00" data-to="2026-11-14T11:30:00-05:00"><span class="phase">Sign and merge</span><span class="range">Sat 9 to 11:30 am</span><span class="badge"></span></th>
-          <th scope="col" data-from="2026-11-14T11:30:00-05:00" data-to="2026-11-14T15:30:00-05:00"><span class="phase">Record</span><span class="range">Sat 11:30 am to 3:30 pm</span><span class="badge"></span></th>
-          <th scope="col" data-from="2026-11-14T15:30:00-05:00" data-to="2026-11-14T18:36:00-05:00"><span class="phase">Ship</span><span class="range">Sat 3:30 to 6:36 pm</span><span class="badge"></span></th>
+          <th scope="col" data-from="2026-12-05T00:00:00-05:00" data-to="2026-12-07T00:00:00-05:00"><span class="phase">Kick-off</span><span class="range">Sat 5 and Sun 6</span><span class="badge"></span></th>
+          <th scope="col" data-from="2026-12-07T00:00:00-05:00" data-to="2026-12-10T00:00:00-05:00"><span class="phase">Build</span><span class="range">Mon 7 to Wed 9</span><span class="badge"></span></th>
+          <th scope="col" data-from="2026-12-10T00:00:00-05:00" data-to="2026-12-10T12:00:00-05:00"><span class="phase">Merge</span><span class="range">Thu 10, morning</span><span class="badge"></span></th>
+          <th scope="col" data-from="2026-12-10T12:00:00-05:00" data-to="2026-12-12T00:00:00-05:00"><span class="phase">Test and fix</span><span class="range">Thu 10 to Fri 11</span><span class="badge"></span></th>
+          <th scope="col" data-from="2026-12-12T00:00:00-05:00" data-to="2026-12-12T23:59:00-05:00"><span class="phase">Ship</span><span class="range">Sat 12</span><span class="badge"></span></th>
         </tr>
       </thead>
       <tbody>
         <tr class="everyone">
           <th scope="row">Everyone</th>
-          <td></td>
-          <td><ul><li class="chip"><span class="t">Done</span>Name: Purrfect Stack</li><li class="chip"><span class="t">8:00 pm</span>Post your details</li></ul></td>
-          <td><ul><li class="chip"><span class="t">10:00 am</span>Sign the contract</li></ul></td>
-          <td><ul><li class="chip"><span class="t">11:30 am</span>Code freeze</li></ul></td>
-          <td><ul><li class="chip"><span class="t">3:30 pm</span>Post “done” with links</li><li class="chip key"><span class="t">5:00 pm</span>Submit</li><li class="chip key"><span class="t">6:36 pm</span>Hard deadline</li></ul></td>
+          <td><ul><li class="chip"><span class="t">Sun 8:00 pm</span>Last day to swap tasks</li></ul></td>
+          <td><ul><li class="chip"><span class="t">Wed 9:00 pm</span>All PRs open</li></ul></td>
+          <td><ul><li class="chip"><span class="t">Thu noon</span>All merged, both apps live</li></ul></td>
+          <td><ul><li class="chip"><span class="t">Fri 9:00 pm</span>Bugs fixed, code freeze</li></ul></td>
+          <td><ul><li class="chip"><span class="t">3:00 pm</span>Post “done” in the chat</li><li class="chip key"><span class="t">6:00 pm</span>Submit</li><li class="chip key"><span class="t">11:59 pm</span>Hard deadline</li></ul></td>
         </tr>
         <tr data-member="tolga">
           <th scope="row">Tolga</th>
-          <td><ul><li class="chip"><span class="t">4:00 pm</span>Share the page, start the votes</li></ul></td>
-          <td><ul><li class="chip"><span class="t">Done</span>Name vote</li><li class="chip"><span class="t">Done</span>Logo PDF</li><li class="chip"><span class="t">Done</span>Endpoint PR #2</li></ul></td>
-          <td><ul><li class="chip"><span class="t">11:00 am</span>Contract PDF</li></ul></td>
+          <td><ul><li class="chip"><span class="t">Sat</span>Share this page</li></ul></td>
+          <td><ul><li class="chip"><span class="t">Mon 9:00 pm</span>History and username PR</li></ul></td>
           <td></td>
-          <td><ul><li class="chip"><span class="t">3:30 pm</span>Backlog PDF</li><li class="chip"><span class="t">4:00 pm</span>Final check</li><li class="chip"><span class="t">5:00 pm</span>Submit on Luminate</li></ul></td>
-        </tr>
-        <tr data-member="yosuke">
-          <th scope="row">Yosuke</th>
-          <td><ul><li class="chip"><span class="t">Done</span>Render live, repo public</li></ul></td>
-          <td></td>
-          <td><ul><li class="chip"><span class="t">11:30 am</span>Admin user, merge PRs</li></ul></td>
-          <td><ul><li class="chip"><span class="t">11:45 am</span>Record: code walkthrough</li></ul></td>
-          <td></td>
+          <td><ul><li class="chip"><span class="t">Thu, Fri</span>Fix backend bugs</li></ul></td>
+          <td><ul><li class="chip"><span class="t">3:00 pm</span>Final check</li><li class="chip"><span class="t">6:00 pm</span>Zips, submit on Luminate</li></ul></td>
         </tr>
         <tr data-member="gyubin">
           <th scope="row">Gyubin</th>
           <td></td>
+          <td><ul><li class="chip"><span class="t">Wed 9:00 pm</span>History UI PR</li></ul></td>
           <td></td>
-          <td><ul><li class="chip"><span class="t">11:00 am</span>Postman PR</li></ul></td>
-          <td><ul><li class="chip"><span class="t">11:45 am</span>Record: slides and demo</li><li class="chip"><span class="t">2:30 pm</span>YouTube upload</li></ul></td>
+          <td><ul><li class="chip"><span class="t">Thu, Fri</span>Fix frontend bugs</li></ul></td>
+          <td></td>
+        </tr>
+        <tr data-member="yosuke">
+          <th scope="row">Yosuke</th>
+          <td></td>
+          <td><ul><li class="chip"><span class="t">Mon 9:00 pm</span>Frontend live</li><li class="chip"><span class="t">Wed 9:00 pm</span>Unused files PR</li></ul></td>
+          <td><ul><li class="chip"><span class="t">Thu noon</span>Merge all PRs</li></ul></td>
+          <td></td>
           <td></td>
         </tr>
         <tr data-member="yuhan">
           <th scope="row">Yuhan</th>
           <td></td>
-          <td><ul><li class="chip"><span class="t">Done</span>Header PR #3</li></ul></td>
-          <td><ul><li class="chip"><span class="t">10:00 am</span>Slides ready</li></ul></td>
+          <td><ul><li class="chip"><span class="t">Wed 9:00 pm</span>Student ID headers PR</li></ul></td>
           <td></td>
-          <td><ul><li class="chip"><span class="t">4:30 pm</span>Zip, link check</li></ul></td>
+          <td><ul><li class="chip"><span class="t">Thu, Fri 6:00 pm</span>Full test, bug list</li></ul></td>
+          <td></td>
         </tr>
         <tr data-member="juan">
           <th scope="row">Juan</th>
-          <td><ul><li class="chip"><span class="t">6:00 pm</span>Contract draft</li></ul></td>
-          <td><ul><li class="chip"><span class="t">8:00 pm</span>README PR</li><li class="chip"><span class="t">10:00 pm</span>Jira update</li></ul></td>
           <td></td>
+          <td><ul><li class="chip"><span class="t">Wed 9:00 pm</span>Images and README PR</li></ul></td>
           <td></td>
+          <td><ul><li class="chip"><span class="t">Fri</span>Live links in README</li></ul></td>
           <td></td>
         </tr>
       </tbody>
@@ -367,43 +339,32 @@
 </section>
 
 <div class="wrap">
-  <!-- Shared timeline -->
-  <section id="timeline" aria-labelledby="timeline-title">
-    <h2 id="timeline-title">Calls and deadlines</h2>
-    <p>There is no group call. The only call is the video recording (Gyubin and Yosuke). The final check is written, in the chat. Tasks follow the meeting poll: Juan is free Friday 4 to 6 pm only, Yuhan Friday 5:30 to 6 pm and Saturday from 4 pm, Gyubin Saturday 10 am to 5 pm.</p>
-    <h3>Friday, November 13</h3>
-    <ol class="timeline">
-      <li data-at="2026-11-13T16:00:00-05:00"><span class="when">4:00 pm</span><span class="what">Page shared in the chat; Yosuke starts the Render deploy</span></li>
-      <li data-at="2026-11-13T17:00:00-05:00"><span class="when">5:00 pm</span><span class="what">Live URL posted (Yosuke, done: <a href="https://comp229-booking-system-application.onrender.com">comp229-booking-system-application.onrender.com</a>). The repo is already public</span></li>
-      <li data-at="2026-11-13T18:00:00-05:00"><span class="when">6:00 pm</span><span class="what">Contract draft shared (Juan)</span></li>
-      <li data-at="2026-11-13T19:30:00-05:00"><span class="when">7:30 pm</span><span class="what">Team name vote closed: Purrfect Stack won</span></li>
-      <li data-at="2026-11-13T20:00:00-05:00"><span class="when">8:00 pm</span><span class="what">Everyone posts full name, student ID, email, role and a real photo in the group chat; README PR open (Juan)</span></li>
-      <li data-at="2026-11-13T21:00:00-05:00"><span class="when">9:00 pm</span><span class="what">Logo PDF shared (Tolga)</span></li>
-      <li data-at="2026-11-13T22:00:00-05:00"><span class="when">10:00 pm</span><span class="what">Public endpoint PR open (Tolga, done: <a href="https://github.com/Yosuke-cell/COMP229_Booking_System_Application/pull/2">PR #2</a>); Jira updated (Juan)</span></li>
-    </ol>
-    <h3>Saturday, November 14</h3>
-    <ol class="timeline">
-      <li data-at="2026-11-14T10:00:00-05:00"><span class="when">10:00 am</span><span class="what">Everyone has signed the contract; slides ready (Yuhan)</span></li>
-      <li data-at="2026-11-14T11:00:00-05:00"><span class="when">11:00 am</span><span class="what">Contract PDF with logo posted (Tolga); Postman PR open (Gyubin)</span></li>
-      <li data-at="2026-11-14T11:30:00-05:00"><span class="when">11:30 am</span><span class="what">Yosuke merges the README, Postman and file header PRs. Code freeze for the demo</span></li>
-      <li class="is-call" data-at="2026-11-14T11:45:00-05:00"><span class="when">11:45 am</span><span class="what">Gyubin, Yosuke. Record the video (until 1:00 pm)</span></li>
-      <li data-at="2026-11-14T14:30:00-05:00"><span class="when">2:30 pm</span><span class="what">Video on YouTube as unlisted, link in chat (Gyubin)</span></li>
-      <li data-at="2026-11-14T15:30:00-05:00"><span class="when">3:30 pm</span><span class="what">Backlog PDF exported (Tolga); everyone posts “done” with links in the chat</span></li>
-      <li data-at="2026-11-14T16:00:00-05:00"><span class="when">4:00 pm</span><span class="what">Final check against the submission list (Tolga)</span></li>
-      <li data-at="2026-11-14T16:30:00-05:00"><span class="when">4:30 pm</span><span class="what">Project zip ready and every link checked (Yuhan)</span></li>
-      <li data-at="2026-11-14T17:00:00-05:00"><span class="when">5:00 pm</span><span class="what">Submitted on Luminate (Tolga)</span></li>
-      <li data-at="2026-11-14T18:36:00-05:00"><span class="when">6:36 pm</span><span class="what">Hard deadline</span></li>
-    </ol>
+  <!-- History API: the contract between Tolga's backend PR and Gyubin's frontend PR -->
+  <section id="history-api" aria-labelledby="history-title">
+    <h2 id="history-title">History API (backend and frontend agree on this)</h2>
+    <p>Gyubin can start before Tolga's PR is merged: the backend will work exactly like this.</p>
+    <table>
+      <thead><tr><th>Request</th><th>What changes</th></tr></thead>
+      <tbody>
+        <tr><td><code>POST /api/bookings</code></td><td>Optional <code>comment</code> in the body. Saves a history entry “created”.</td></tr>
+        <tr><td><code>PUT /api/bookings/:id</code></td><td>Optional <code>comment</code> in the body. Saves a history entry “updated”.</td></tr>
+        <tr><td><code>DELETE /api/bookings/:id</code></td><td>Optional <code>comment</code> in the JSON body. Saves a history entry “cancelled”.</td></tr>
+        <tr><td><code>GET /api/bookings/:id/history</code></td><td>New, token needed (owner or admin). Returns <code>{ success, data: [ { username, action, comment, date } ] }</code>, newest first.</td></tr>
+        <tr><td><code>POST /api/users</code>, <code>PUT /api/users/:id</code></td><td>New field <code>username</code>: required at sign up, unique, 3 to 30 letters, numbers, dots or underscores.</td></tr>
+        <tr><td><code>POST /api/users/signin</code></td><td>The token now also carries <code>username</code>. Sign in still uses email and password.</td></tr>
+      </tbody>
+    </table>
+    <p class="note">Old users without a username show their email in the history.</p>
   </section>
 
-  <!-- Pull request how-to: everyone needs one commit -->
+  <!-- Pull request how-to: everyone needs commits -->
   <section id="pr" aria-labelledby="pr-title">
     <h2 id="pr-title">How to open your pull request</h2>
-    <p>The GitHub mark (10 points) needs a commit from every member, so each of us has one small PR. Commit with your own GitHub account so it counts for you, and never commit <code>.env</code>.</p>
+    <p>The GitHub mark (20 points with the deploy) needs commits from every member at different stages. Commit with your own GitHub account so it counts for you, and never commit <code>.env</code>.</p>
     <pre><code>git clone https://github.com/Yosuke-cell/COMP229_Booking_System_Application.git
 cd COMP229_Booking_System_Application
 git checkout -b your-branch-name
-# make your change
+# make your change, then run it once (server: npm start, client: npm run dev)
 git add .
 git commit -m "Describe the change in a few words"
 git push -u origin your-branch-name</code></pre>
@@ -415,50 +376,46 @@ git push -u origin your-branch-name</code></pre>
     <table>
       <thead><tr><th>Branch</th><th>Who</th><th>Change</th></tr></thead>
       <tbody>
-        <tr><td><code>feature/public-availability</code></td><td>Tolga</td><td><code>GET /api/bookings/public</code> without a token: cat name, start, end and status of upcoming bookings, no user data</td></tr>
-        <tr><td><code>docs/readme-update</code></td><td>Juan</td><td>Team section, live URL, the new endpoint in the endpoint table</td></tr>
-        <tr><td><code>test/postman-public</code></td><td>Gyubin</td><td>Request for the public endpoint and a <code>baseUrl</code> variable for the live URL</td></tr>
-        <tr><td><code>docs/file-headers</code></td><td>Yuhan</td><td>Header comment on every file under <code>server/</code>. Done: <a href="https://github.com/Yosuke-cell/COMP229_Booking_System_Application/pull/3">PR #3</a>, only comments, merged with the others at 11:30 am</td></tr>
+        <tr><td><code>feature/booking-history</code></td><td>Tolga</td><td>History model, a history entry on every create, edit and cancel, <code>GET /api/bookings/:id/history</code>, <code>username</code> on users and in the token</td></tr>
+        <tr><td><code>feature/history-ui</code></td><td>Gyubin</td><td>A History button on each booking in the dashboard, a comment field in the edit and cancel forms, a username field in sign up and profile</td></tr>
+        <tr><td><code>chore/remove-unused-js</code></td><td>Yosuke</td><td>Remove <code>client/js/app.js</code> and <code>client/js/dashboard.js</code> if the React app does not need them</td></tr>
+        <tr><td><code>docs/student-ids</code></td><td>Yuhan</td><td>Student IDs of all five of us in the header of every file under <code>server/</code></td></tr>
+        <tr><td><code>docs/images-readme</code></td><td>Juan</td><td>The two photos in <code>client/public/images/</code>, README for both apps</td></tr>
       </tbody>
     </table>
   </section>
 
-  <!-- Video run order -->
-  <section id="video" aria-labelledby="video-title">
-    <h2 id="video-title">Video run order, 5 minutes max</h2>
-    <p>Record in one take on Zoom or Teams so no editing is needed. Open the live URL first to wake Render, zoom the code font, and check the mic.</p>
-    <table>
-      <thead><tr><th>Time</th><th>What</th><th>Who</th></tr></thead>
-      <tbody>
-        <tr><td>0:00 to 0:30</td><td>Slide 1: team name, logo, full names and student IDs, COMP229 Web Application Development, project type. Slide 2: photos with name and role</td><td>Gyubin</td></tr>
-        <tr><td>0:30 to 1:45</td><td>Code: folders (config, model, controller, router), JWT sign-in and token check, booking rules (date check, double booking 409, soft delete)</td><td>Yosuke</td></tr>
-        <tr><td>1:45 to 4:30</td><td>Postman on the live URL, all 12 endpoints: sign up, sign in, get and update user, list users as admin, create, list, get, update and cancel booking, public availability without a token, delete user</td><td>Gyubin</td></tr>
-        <tr><td>4:30 to 5:00</td><td>What comes in Part 2: React frontend, booking history, public page</td><td>Yosuke</td></tr>
-      </tbody>
-    </table>
+  <!-- Test checklist for Yuhan (and anyone) -->
+  <section id="test" aria-labelledby="test-title">
+    <h2 id="test-title">Test checklist for the live site</h2>
+    <p>Use the live frontend, on a laptop and on a phone. Render sleeps: the first request can take 20 to 60 seconds.</p>
+    <ol class="howto">
+      <li>Without logging in: the home page and the availability list load. Dashboard and Profile ask you to log in.</li>
+      <li>Sign up with a username, log out, log in again. A wrong password shows an error.</li>
+      <li>Create a booking. Try an end time before the start time: you get an error.</li>
+      <li>Edit the booking with a comment, then open its history: your username, the time and the comment are there.</li>
+      <li>Cancel the booking with a comment: the status label says cancelled and the history shows it.</li>
+      <li>With a second account, you cannot see or edit the first account's booking.</li>
+      <li>Change your name in Profile, log out, log in: the change is still there.</li>
+      <li>The browser console has no red errors on any page.</li>
+    </ol>
   </section>
 
   <!-- Submission checklist -->
   <section id="submit" aria-labelledby="submit-title">
     <h2 id="submit-title">What we submit on Luminate</h2>
-    <h3>Part A, team contract (5%)</h3>
     <ul class="check">
-      <li>Signed team contract (PDF)</li>
-      <li>Team logo (PDF)</li>
+      <li>Zip of the frontend (<code>client/</code>), without <code>node_modules</code> and <code>dist</code></li>
+      <li>Zip of the backend (<code>server/</code>), without <code>node_modules</code> and <code>.env</code></li>
+      <li>GitHub link for the frontend and for the backend (our one repo, folders <code>client</code> and <code>server</code>), checked in a private window</li>
+      <li>Live frontend link (Yosuke posts it)</li>
+      <li>Live backend link: <a href="https://comp229-booking-system-application.onrender.com">comp229-booking-system-application.onrender.com</a></li>
     </ul>
-    <h3>Part B, first backend release (10%)</h3>
-    <ul class="check">
-      <li>Zip of the project files, without <code>node_modules</code> and <code>.env</code></li>
-      <li>GitHub repository link, checked in a private window so the professor can open it</li>
-      <li>Live backend link on Render: <a href="https://comp229-booking-system-application.onrender.com">comp229-booking-system-application.onrender.com</a> (a missing link costs 10%)</li>
-      <li>YouTube link to the video</li>
-      <li>Product backlog snapshot (PDF from the Jira Backlog view)</li>
-    </ul>
-    <p class="note">Still open: does one member submit for the team, and are Peer Review 1 and Weekly Report 1 due with Part 1? Ask in the chat if you know.</p>
+    <p class="note">Part 1 plan: <a href="part1.html">part1.html</a>.</p>
   </section>
 
   <footer>
-    <p>This page is temporary and public, so it holds no student IDs, emails or photos. Post those in the group chat. Last updated Friday, November 13, 8:08 pm.</p>
+    <p>This page is temporary and public, so it holds no student IDs, emails or photos. Post those in the group chat. Last updated Saturday, December 5, 2026.</p>
   </footer>
 </div>
 
@@ -466,64 +423,50 @@ git push -u origin your-branch-name</code></pre>
   /* ---------- Data: each member's steps ---------- */
   const MEMBERS = [
     {
-      id: "tolga", name: "Tolga", summary: "Name vote, logo, endpoint PR, contract PDF, backlog PDF, submit",
+      id: "tolga", name: "Tolga", summary: "History and username in the backend, submission",
       steps: [
-        ["2026-11-13T16:00:00-05:00", "Fri 4:00 pm", "Share this page in the group chat and start the name and meeting time votes."],
-        ["2026-11-13T19:30:00-05:00", "Fri 7:30 pm", "Done: Purrfect Stack won the name vote with 3 votes. No call on Saturday: the final check is in the chat."],
-        ["2026-11-13T20:00:00-05:00", "Fri 8:00 pm", "Post your full name, student ID, email, role and photo in the chat."],
-        ["2026-11-13T21:00:00-05:00", "Fri 9:00 pm", "Done: logo PDF and PNGs shared in the chat."],
-        ["2026-11-13T22:00:00-05:00", "Fri 10:00 pm", "Done: <a href=\"https://github.com/Yosuke-cell/COMP229_Booking_System_Application/pull/2\">PR #2</a> adds <code>GET /api/bookings/public</code>."],
-        ["2026-11-14T10:00:00-05:00", "Sat 10:00 am", "Sign the contract and check that all five members have signed."],
-        ["2026-11-14T11:00:00-05:00", "Sat 11:00 am", "Export the signed contract with the logo as a PDF and post it in the chat."],
-        ["2026-11-14T15:30:00-05:00", "Sat 3:30 pm", "Move the last finished cards to Done in Jira and export the backlog PDF from the Backlog view."],
-        ["2026-11-14T16:00:00-05:00", "Sat 4:00 pm", "Final check: go through “What we submit on Luminate” on this page and message the owner of anything missing. At 4:30 pm, check Yuhan’s zip."],
-        ["2026-11-14T17:00:00-05:00", "Sat 5:00 pm", "Submit on Luminate (if one member submits for the team) and post a screenshot of the receipt."]
+        ["2026-12-05T18:00:00-05:00", "Sat Dec 5", "Share this page in the group chat."],
+        ["2026-12-07T21:00:00-05:00", "Mon 9:00 pm", "Open the PR <code>feature/booking-history</code>: the backend part of the History API below, plus <code>username</code>. Post the link so Gyubin can test against it."],
+        ["2026-12-11T21:00:00-05:00", "Thu, Fri", "Fix the backend bugs from Yuhan's test list."],
+        ["2026-12-12T15:00:00-05:00", "Sat 3:00 pm", "Final check: go through “What we submit on Luminate” and message the owner of anything missing."],
+        ["2026-12-12T18:00:00-05:00", "Sat 6:00 pm", "Make the two zips from <code>main</code>, submit on Luminate and post a screenshot of the receipt."]
       ]
     },
     {
-      id: "yosuke", name: "Yosuke", summary: "Render deploy, merges, code walkthrough",
+      id: "gyubin", name: "Gyubin", summary: "History list, comment and username fields in the frontend",
       steps: [
-        ["2026-11-13T16:00:00-05:00", "Fri 4:00 pm", "Vote on the team name and the meeting time. Start the Render deploy."],
-        ["2026-11-13T17:00:00-05:00", "Fri 5:00 pm", "Done: the repo is public, so the professor can open it."],
-        ["2026-11-13T17:00:00-05:00", "Fri 5:00 pm", "Deploy on Render: New, Web Service, connect the repo. Root directory <code>server</code>, build <code>npm install</code>, start <code>npm start</code>, environment <code>ATLASDB</code> and <code>SECRETKEY</code>. Atlas Network Access must allow <code>0.0.0.0/0</code>. Done: <a href=\"https://comp229-booking-system-application.onrender.com\">live API</a>."],
-        ["2026-11-13T20:00:00-05:00", "Fri 8:00 pm", "Post your full name, student ID, email, role and photo in the chat."],
-        ["2026-11-14T10:00:00-05:00", "Sat 10:00 am", "Sign the contract."],
-        ["2026-11-14T11:30:00-05:00", "Sat 11:30 am", "Create an admin demo user: sign up normally, then set <code>admin: true</code> on it in Atlas. Merge the PRs from Juan, Gyubin and Yuhan (<a href=\"https://github.com/Yosuke-cell/COMP229_Booking_System_Application/pull/3\">PR #3</a>), then check the live URL after Render redeploys."],
-        ["2026-11-14T11:45:00-05:00", "Sat 11:45 am", "Record with Gyubin: the code walkthrough (0:30 to 1:45) and the Part 2 wrap-up (4:30 to 5:00)."],
-        ["2026-11-14T15:30:00-05:00", "Sat 3:30 pm", "Post “done” in the chat with the live URL."]
+        ["2026-12-06T20:00:00-05:00", "Sun 8:00 pm", "Read this page. Want a different task? Say so in the chat."],
+        ["2026-12-09T21:00:00-05:00", "Wed 9:00 pm", "Open the PR <code>feature/history-ui</code>. In the dashboard, a History button on each booking lists the username, date and comment from <code>GET /api/bookings/:id/history</code>. The edit and cancel forms get a “Comment about this change” field, sent as <code>comment</code>. Sign up and Profile get a Username field. You can start now: the History API section shows what the backend sends."],
+        ["2026-12-11T21:00:00-05:00", "Thu, Fri", "Fix the frontend bugs from Yuhan's test list."],
+        ["2026-12-12T15:00:00-05:00", "Sat 3:00 pm", "Post “done” in the chat."]
       ]
     },
     {
-      id: "gyubin", name: "Gyubin", summary: "Postman PR, slides and demo in the video, YouTube upload",
+      id: "yosuke", name: "Yosuke", summary: "Frontend deploy, unused files, merging PRs",
       steps: [
-        ["2026-11-13T19:30:00-05:00", "Fri evening", "Read this page and vote on the team name on GitHub before 7:30 pm."],
-        ["2026-11-13T20:00:00-05:00", "Fri 8:00 pm", "Post your full name, student ID, email, role and photo in the chat."],
-        ["2026-11-14T10:00:00-05:00", "Sat 10:00 am", "Sign the contract."],
-        ["2026-11-14T11:00:00-05:00", "Sat 11:00 am", "Open your PR <code>test/postman-public</code>: a request for the public endpoint and a <code>baseUrl</code> variable for the live URL. Practise the demo run once."],
-        ["2026-11-14T11:45:00-05:00", "Sat 11:45 am", "Record with Yosuke: present the two slides (0:00 to 0:30) and run the Postman demo on the live URL (1:45 to 4:30)."],
-        ["2026-11-14T14:30:00-05:00", "Sat 2:30 pm", "Upload the video to YouTube as unlisted and post the link."],
-        ["2026-11-14T15:30:00-05:00", "Sat 3:30 pm", "Post “done” in the chat with the video link and your Postman PR."]
+        ["2026-12-06T20:00:00-05:00", "Sun 8:00 pm", "Read this page. Want a different task? Say so in the chat."],
+        ["2026-12-07T21:00:00-05:00", "Mon 9:00 pm", "Put the frontend online from the GitHub repo, so it updates with every merge. Vercel: New Project, import the repo, Root Directory <code>client</code>, framework Vite, environment variable <code>VITE_API_URL</code> = <code>https://comp229-booking-system-application.onrender.com</code>. (Render Static Site also works: root <code>client</code>, build <code>npm install &amp;&amp; npm run build</code>, publish <code>dist</code>.) Open the live site, log in once to check that the API allows it (CORS), and post the link."],
+        ["2026-12-09T21:00:00-05:00", "Wed 9:00 pm", "Your commit on Nov 23 added <code>client/js/app.js</code> and <code>client/js/dashboard.js</code>, but the React app does not load them. If they are not needed, remove them in the PR <code>chore/remove-unused-js</code>."],
+        ["2026-12-10T12:00:00-05:00", "Thu noon", "Merge all PRs in this order: Tolga, Gyubin, Yuhan, Juan, yours. Check that Render and the frontend redeploy and both still work."],
+        ["2026-12-12T15:00:00-05:00", "Sat 3:00 pm", "Post “done” in the chat with the live frontend link."]
       ]
     },
     {
-      id: "yuhan", name: "Yuhan", summary: "Google Slides, file header PR, zip and link check",
+      id: "yuhan", name: "Yuhan", summary: "Student IDs in the headers, full test of the live site",
       steps: [
-        ["2026-11-13T19:30:00-05:00", "Fri evening", "Vote on the team name before 7:30 pm and the meeting time before 8:00 pm."],
-        ["2026-11-13T20:00:00-05:00", "Fri 8:00 pm", "Post your full name, student ID, email, role and photo in the chat."],
-        ["2026-11-13T20:00:00-05:00", "Fri 8:00 pm", "Done: <a href=\"https://github.com/Yosuke-cell/COMP229_Booking_System_Application/pull/3\">PR #3</a> adds a header comment to every file under <code>server/</code>. Yosuke merges it at 11:30 am."],
-        ["2026-11-14T10:00:00-05:00", "Sat 10:00 am", "Two Google Slides, link in the chat. They must be ready before the recording at 11:45 am. Slide 1: team name, logo, full names and student IDs, COMP229 Web Application Development, project: Cat Booking System. Slide 2: a real photo of each member with full name and role below it."],
-        ["2026-11-14T10:00:00-05:00", "Sat 10:00 am", "Sign the contract (Friday night is fine)."],
-        ["2026-11-14T16:30:00-05:00", "Sat 4:30 pm", "After the header PR is merged, make the project zip from <code>main</code> without <code>node_modules</code> and <code>.env</code>. Open every link on the submission list in a private window, then post the zip and “done” in the chat."]
+        ["2026-12-06T20:00:00-05:00", "Sun 8:00 pm", "Read this page. Want a different task? Say so in the chat."],
+        ["2026-12-09T21:00:00-05:00", "Wed 9:00 pm", "Open the PR <code>docs/student-ids</code>: add the five student IDs to the header of every file under <code>server/</code>. The IDs are already in the header of <code>client/src/main.jsx</code>. Change comments only."],
+        ["2026-12-11T18:00:00-05:00", "Thu, Fri 6:00 pm", "After the merge on Thursday, go through the test checklist on this page on the live site (laptop and phone). Post a bug list in the chat with the owner of each bug: backend Tolga, frontend Gyubin."],
+        ["2026-12-12T15:00:00-05:00", "Sat 3:00 pm", "Run the checklist once more and post “done” in the chat."]
       ]
     },
     {
-      id: "juan", name: "Juan", summary: "Contract draft, README PR, Jira update",
+      id: "juan", name: "Juan", summary: "Images folder, README",
       steps: [
-        ["2026-11-13T16:00:00-05:00", "Fri 4:00 pm", "Vote on the team name. If you cannot work after 6 pm, say so in the chat by 4:30 pm so someone takes your evening tasks."],
-        ["2026-11-13T18:00:00-05:00", "Fri 6:00 pm", "Fill the contract template from Luminate in a shared Google Doc: meeting times (write: a weekly check-in in the WhatsApp group, calls when needed), expectations, consequences, and how a member fixes a problem. Share the link in the chat."],
-        ["2026-11-13T20:00:00-05:00", "Fri 8:00 pm", "Open your PR <code>docs/readme-update</code>: team section, live URL, the new public endpoint in the endpoint table. Post your full name, student ID, email, role and photo in the chat."],
-        ["2026-11-13T22:00:00-05:00", "Fri 10:00 pm", "Update Jira: move BS-8, BS-10, BS-11, BS-12 and BS-13 to Done (merged in PR #1); assign every card to its owner on this page; add cards for the four PRs, repo access and the backlog PDF; add Part 2 items to the Backlog (React pages, booking history, public page, frontend deploy). Then post “done” in the chat with your links."],
-        ["2026-11-14T10:00:00-05:00", "Sat 10:00 am", "Sign the contract. Sign Friday night if you are away on Saturday."]
+        ["2026-12-06T20:00:00-05:00", "Sun 8:00 pm", "Read this page. Want a different task? Say so in the chat."],
+        ["2026-12-09T21:00:00-05:00", "Wed 9:00 pm", "Open the PR <code>docs/images-readme</code>. Download the two Unsplash photos used in <code>client/src/main.jsx</code> into <code>client/public/images/</code> and change only their <code>src</code> to <code>/images/...</code>. In the README: what the app does, how to run the frontend and the backend, the History API, credits for the photos and libraries."],
+        ["2026-12-11T21:00:00-05:00", "Fri", "Add both live links to the README after Yosuke posts the frontend link."],
+        ["2026-12-12T15:00:00-05:00", "Sat 3:00 pm", "Post “done” in the chat."]
       ]
     }
   ];
@@ -546,20 +489,18 @@ git push -u origin your-branch-name</code></pre>
 
   function updateClock() {
     const clock = document.getElementById("clock");
-    const submitAt = Date.parse("2026-11-14T17:00:00-05:00");
-    const deadline = Date.parse("2026-11-14T18:36:00-05:00");
+    const submitAt = Date.parse("2026-12-12T18:00:00-05:00");
+    const deadline = Date.parse("2026-12-12T23:59:00-05:00");
     const now = Date.now();
     if (now < submitAt) {
-      const mins = Math.floor((submitAt - now) / 60000);
-      const h = Math.floor(mins / 60);
-      const m = mins % 60;
-      clock.textContent = h + " h " + m + " min left until we submit (Sat 5:00 pm)";
+      const hours = Math.floor((submitAt - now) / 3600000);
+      const days = Math.floor(hours / 24);
+      clock.textContent = days + " days " + (hours % 24) + " h left until we submit (Sat Dec 12, 6:00 pm)";
     } else if (now < deadline) {
-      clock.textContent = "Submit now: the hard deadline is 6:36 pm";
+      clock.textContent = "Submit now: the hard deadline is 11:59 pm";
     } else {
-      clock.textContent = "The Part 1 deadline has passed";
+      clock.textContent = "The Part 2 deadline has passed";
     }
-    markTimeline(document.querySelectorAll(".timeline li"));
     markTimeline(document.querySelectorAll("#steps li"));
     markRoadmap();
   }
@@ -643,64 +584,10 @@ git push -u origin your-branch-name</code></pre>
     if (start) showMember(start);
   }
 
-  /* ---------- Votes: read thumbs-up counts from the GitHub issues ---------- */
-  const VOTES = [];  // both votes are closed; results are fixed in the page
-  const ISSUE_URL = "https://github.com/unaltolga/comp229-team-plan/issues/";
-
-  function renderBallot(vote, options, statusText) {
-    const ballot = document.getElementById(vote.list);
-    ballot.innerHTML = "";
-    const max = Math.max(1, ...options.map(function (o) { return o.votes || 0; }));
-    options.forEach(function (o) {
-      const li = document.createElement("li");
-      li.innerHTML = '<span class="opt"><strong></strong><span class="bar"></span></span><span class="count"></span><a class="vote-link">Open on GitHub</a>';
-      li.querySelector("strong").textContent = o.name;
-      li.querySelector(".count").textContent = o.votes === null ? "" : o.votes + (o.votes === 1 ? " vote" : " votes");
-      li.querySelector(".bar").style.width = o.votes ? (o.votes / max * 100) + "%" : "0";
-      const link = li.querySelector(".vote-link");
-      link.href = o.url;
-      link.setAttribute("aria-label", "Open " + o.name + " on GitHub to vote");
-      ballot.appendChild(li);
-    });
-    document.getElementById(vote.status).textContent = statusText;
-  }
-
-  function loadVote(vote) {
-    document.getElementById(vote.status).textContent = "Loading results from GitHub";
-    fetch("https://api.github.com/repos/unaltolga/comp229-team-plan/issues/" + vote.issue + "/comments?per_page=100",
-          { headers: { "Accept": "application/vnd.github+json" } })
-      .then(function (res) {
-        if (!res.ok) throw new Error("GitHub answered " + res.status);
-        return res.json();
-      })
-      .then(function (comments) {
-        const options = comments.map(function (c) {
-          return {
-            name: (c.body || "").split("\n")[0].trim().slice(0, 60) || "(empty comment)",
-            votes: (c.reactions && c.reactions["+1"]) || 0,
-            url: c.html_url
-          };
-        });
-        options.sort(function (a, b) { return b.votes - a.votes; });
-        const time = new Date().toLocaleTimeString([], { hour: "numeric", minute: "2-digit" });
-        const rule = vote.single ? "please vote for one name only." : "you can pick more than one time.";
-        renderBallot(vote, options, "Results as of " + time + ". Each 👍 on GitHub is one vote; " + rule);
-      })
-      .catch(function () {
-        renderBallot(vote, vote.fallback.map(function (n) {
-          return { name: n, votes: null, url: ISSUE_URL + vote.issue };
-        }), "GitHub did not return the results just now. You can still vote on GitHub; press Refresh in a minute.");
-      });
-  }
-
-  function loadVotes() { VOTES.forEach(loadVote); }
-
   /* ---------- Start ---------- */
   buildNames();
   updateClock();
   setInterval(updateClock, 30000);
-  loadVotes();
-  document.querySelectorAll(".refresh").forEach(function (btn) { btn.addEventListener("click", loadVotes); });
   window.addEventListener("hashchange", function () {
     const id = location.hash.replace("#", "");
     if (MEMBERS.some(function (m) { return m.id === id; })) showMember(id);
