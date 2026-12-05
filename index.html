@@ -293,7 +293,7 @@
         <tr data-member="tolga">
           <th scope="row">Tolga</th>
           <td><ul><li class="chip"><span class="t">Sat</span>Share this page</li></ul></td>
-          <td><ul><li class="chip"><span class="t">Mon 9:00 pm</span>History and username PR</li></ul></td>
+          <td><ul><li class="chip"><span class="t">Done</span>History and username PR #6</li></ul></td>
           <td></td>
           <td><ul><li class="chip"><span class="t">Thu, Fri</span>Fix backend bugs</li></ul></td>
           <td><ul><li class="chip"><span class="t">3:00 pm</span>Final check</li><li class="chip"><span class="t">6:00 pm</span>Zips, submit on Luminate</li></ul></td>
@@ -342,7 +342,7 @@
   <!-- History API: the contract between Tolga's backend PR and Gyubin's frontend PR -->
   <section id="history-api" aria-labelledby="history-title">
     <h2 id="history-title">History API (backend and frontend agree on this)</h2>
-    <p>Gyubin can start before Tolga's PR is merged: the backend will work exactly like this.</p>
+    <p>Ready in <a href="https://github.com/Yosuke-cell/COMP229_Booking_System_Application/pull/6">PR #6</a> (branch <code>feature/booking-history</code>). Gyubin can run it locally from that branch. Merge it together with <code>feature/history-ui</code>: sign up now needs a username.</p>
     <table>
       <thead><tr><th>Request</th><th>What changes</th></tr></thead>
       <tbody>
@@ -376,7 +376,7 @@ git push -u origin your-branch-name</code></pre>
     <table>
       <thead><tr><th>Branch</th><th>Who</th><th>Change</th></tr></thead>
       <tbody>
-        <tr><td><code>feature/booking-history</code></td><td>Tolga</td><td>History model, a history entry on every create, edit and cancel, <code>GET /api/bookings/:id/history</code>, <code>username</code> on users and in the token</td></tr>
+        <tr><td><code>feature/booking-history</code></td><td>Tolga</td><td>Done: <a href="https://github.com/Yosuke-cell/COMP229_Booking_System_Application/pull/6">PR #6</a>. History model, a history entry on every create, edit and cancel, <code>GET /api/bookings/:id/history</code>, <code>username</code> on users and in the token</td></tr>
         <tr><td><code>feature/history-ui</code></td><td>Gyubin</td><td>A History button on each booking in the dashboard, a comment field in the edit and cancel forms, a username field in sign up and profile</td></tr>
         <tr><td><code>chore/remove-unused-js</code></td><td>Yosuke</td><td>Remove <code>client/js/app.js</code> and <code>client/js/dashboard.js</code> if the React app does not need them</td></tr>
         <tr><td><code>docs/student-ids</code></td><td>Yuhan</td><td>Student IDs of all five of us in the header of every file under <code>server/</code></td></tr>
@@ -415,7 +415,7 @@ git push -u origin your-branch-name</code></pre>
   </section>
 
   <footer>
-    <p>This page is temporary and public, so it holds no student IDs, emails or photos. Post those in the group chat. Last updated Saturday, December 5, 2026.</p>
+    <p>This page is temporary and public, so it holds no student IDs, emails or photos. Post those in the group chat. Last updated Saturday, December 5, 2026, evening.</p>
   </footer>
 </div>
 
@@ -426,7 +426,7 @@ git push -u origin your-branch-name</code></pre>
       id: "tolga", name: "Tolga", summary: "History and username in the backend, submission",
       steps: [
         ["2026-12-05T18:00:00-05:00", "Sat Dec 5", "Share this page in the group chat."],
-        ["2026-12-07T21:00:00-05:00", "Mon 9:00 pm", "Open the PR <code>feature/booking-history</code>: the backend part of the History API below, plus <code>username</code>. Post the link so Gyubin can test against it."],
+        ["2026-12-05T21:00:00-05:00", "Sat Dec 5", "Done: <a href=\"https://github.com/Yosuke-cell/COMP229_Booking_System_Application/pull/6\">PR #6</a> adds the History API below and <code>username</code>."],
         ["2026-12-11T21:00:00-05:00", "Thu, Fri", "Fix the backend bugs from Yuhan's test list."],
         ["2026-12-12T15:00:00-05:00", "Sat 3:00 pm", "Final check: go through “What we submit on Luminate” and message the owner of anything missing."],
         ["2026-12-12T18:00:00-05:00", "Sat 6:00 pm", "Make the two zips from <code>main</code>, submit on Luminate and post a screenshot of the receipt."]
