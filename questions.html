@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Possible questions, Part 3</title>
+<meta name="description" content="Possible questions and short answers for the Part 3 presentation of our COMP229 cat booking project.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --paper: #eef1f5; --card: #ffffff; --ink: #1b2a41; --muted: #56657b; --line: #d3dae5;
+    --amber: #e3a008; --teal: #1f7a6b; --code-bg: #e4e9f0;
+    color-scheme: light;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --paper: #121a27; --card: #1b2638; --ink: #e8edf4; --muted: #a3b0c2; --line: #2c3a52;
+      --amber: #f0b429; --teal: #4fc1a9; --code-bg: #0e1520;
+      color-scheme: dark;
+    }
+  }
+  * { box-sizing: border-box; min-width: 0; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0; background: var(--paper); color: var(--ink); font: 400 1.0625rem/1.6 "Atkinson Hyperlegible", system-ui, sans-serif; overflow-x: clip; }
+  .wrap { max-width: 46rem; margin: 0 auto; padding: 0 1rem 4rem; }
+  h1 { font-family: "Bricolage Grotesque", system-ui, sans-serif; font-weight: 800; font-size: clamp(2rem, 6vw, 3.1rem); letter-spacing: -0.02em; line-height: 1.1; margin: 0.5rem 0 0; }
+  p { margin: 0 0 0.75rem; }
+  a { color: inherit; text-underline-offset: 3px; }
+  :focus-visible { outline: 3px solid var(--amber); outline-offset: 2px; }
+  header { padding-top: 2rem; }
+  .back { font-weight: 700; }
+  .lede { font-size: 1.2rem; margin-top: 0.9rem; max-width: 36rem; }
+  .bar { position: sticky; top: 0; z-index: 2; display: flex; flex-wrap: wrap; gap: 0.5rem; padding: 0.75rem 0; background: var(--paper); margin-top: 1.5rem; }
+  .bar input { flex: 1 1 14rem; font: inherit; font-size: 1rem; padding: 0.6rem 0.8rem; min-height: 44px; border: 1px solid var(--line); border-radius: 8px; background: var(--card); color: var(--ink); }
+  .bar button { font: inherit; font-weight: 700; min-height: 44px; padding: 0 1rem; border: 1px solid var(--line); border-radius: 8px; background: var(--card); color: var(--ink); cursor: pointer; }
+  .count { width: 100%; margin: 0; color: var(--muted); font-size: 0.95rem; }
+  details { background: var(--card); border: 1px solid var(--line); border-radius: 10px; margin: 0.6rem 0; }
+  summary { cursor: pointer; padding: 0.85rem 1rem; font-weight: 700; list-style: none; }
+  summary::-webkit-details-marker { display: none; }
+  summary::before { content: "+"; display: inline-block; width: 1.2rem; color: var(--teal); }
+  details[open] summary::before { content: "\2212"; }
+  .tag { font-weight: 400; color: var(--muted); font-size: 0.9rem; white-space: nowrap; }
+  .tag.t { color: var(--amber); font-weight: 700; }
+  details p { margin: 0; padding: 0 1rem 1rem 2.2rem; }
+  footer { margin-top: 2.5rem; color: var(--muted); font-size: 0.95rem; }
+  code { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 0.9em; background: var(--code-bg); padding: 0.1em 0.35em; border-radius: 4px; overflow-wrap: anywhere; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <a class="back" href="./">Back to the team plan</a>
+    <h1>Possible questions</h1>
+    <p class="lede">For the Part 3 presentation on Wednesday, December 16. Short answers for the Q&amp;A after the demo. Try to answer first, then open the card.</p>
+  </header>
+  <div class="bar">
+    <input id="q" type="search" placeholder="Search: history, JWT, admin..." aria-label="Search the questions">
+    <button type="button" id="all">Open all</button>
+    <button type="button" id="none">Close all</button>
+    <p class="count" id="count" aria-live="polite"></p>
+  </div>
+  <div id="qs"></div>
+  <footer>Answers come from our code (main branch, December 12) and our slides. Questions marked <b>Tolga</b> are about Tolga's own part.</footer>
+</div>
+<script>
+{
+const Q = [
+[
+"Team",
+"What did each member do?",
+"Gyubin built the React front end. Yosuke built the Express routes with JWT login, and he put the app on Render. Juan worked on the booking features and the README. Yuhan tested the releases. Tolga was the project manager and built the public availability route, the booking history and the username."
+],
+[
+"MERN",
+"What does MERN mean?",
+"MongoDB is the database. Express is the framework for our API. React is the front end. Node runs the server. All four use JavaScript."
+],
+[
+"Tolga",
+"Tolga, what was your role in the project?",
+"I was the project manager and a back-end developer. In Part 1, I added the public availability route and made the logo. In Part 2, I built the booking history and the username field."
+],
+[
+"History",
+"How does the history work?",
+"Every create, edit and cancel adds one entry to a separate history collection: the username, the action, the changed fields, an optional comment and the date. GET /api/bookings/:id/history returns the list, newest first."
+],
+[
+"History",
+"Why is the history a separate collection?",
+"The history grows with every change. A separate collection keeps the booking small. We read one booking's history with one query on the booking id, and that field has an index."
+],
+[
+"History",
+"Why do you save the username as text in the history?",
+"So the history stays correct. If a user changes the username later, or the account is deleted, the old entries still show who did it."
+],
+[
+"Username",
+"Why did you add a username?",
+"The requirements ask for it in two places. Registration must collect a username, and every history entry must store the username of the person. It is unique, lowercase, and 3 to 30 characters."
+],
+[
+"Username",
+"Why is the username field sparse?",
+"Accounts from Part 1 have no username. Sparse lets them stay valid, but every new account must have one. In the history, old accounts show their email."
+],
+[
+"History",
+"Who can see the history of a booking?",
+"Only the owner of the booking or an admin. Other users get 403, and without a token you get 401."
+],
+[
+"History",
+"What do you save when someone edits a booking?",
+"The username, the date and time, the action, the comment and the list of changed fields. If there is no comment, the server writes one, for example: Changed end time."
+],
+[
+"Delete",
+"Why can users not delete a booking?",
+"The requirements say users must change the status, not delete. Our delete route sets the status to cancelled and saves a history entry. The booking stays in the database."
+],
+[
+"Booking",
+"How do you stop double bookings?",
+"Before saving, the server looks for another booking for the same cat with overlapping times that is not cancelled. If it finds one, it returns 409: This cat is already booked for that time."
+],
+[
+"Public",
+"What can anonymous users do?",
+"They can read about the café and see the busy times. This comes from a public route with no token. It sends only the cat name, the times and the status, never who booked."
+],
+[
+"Public",
+"Why is the /public route above /:id in the router?",
+"Express checks routes in order. If /:id came first, Express would read the word public as a booking id and ask for a token."
+],
+[
+"Security",
+"How do you store passwords?",
+"We never store the password itself. We store a random salt and a hash made with PBKDF2 and SHA-512. When we send a user as JSON, the hash and the salt are removed."
+],
+[
+"Security",
+"How does login work?",
+"The server checks the email and password and returns a JWT. It is signed with HS512 and lasts one day. The frontend keeps it in sessionStorage and sends it in the Authorization header. express-jwt checks it on protected routes."
+],
+[
+"Security",
+"What is a JWT?",
+"JWT means JSON Web Token. It is a signed token. After login, the server gives it to the user. The front end sends it in the Authorization header, and the server checks the signature. Our token lasts one day. It is signed, not encrypted, so we never put the password in it."
+],
+[
+"Admin",
+"Who confirms a booking?",
+"An admin. Only an admin can change the status. For normal users the server removes the status field, so new bookings start as pending. We did not build an admin screen, so an admin does it through the API."
+],
+[
+"Admin",
+"Is there an admin screen?",
+"The back end supports an admin. Only an admin can confirm a booking, see all bookings and edit other users' bookings. Nobody can become an admin at sign-up. We did not build an admin screen, so today an admin does this through the API. An admin screen would be a good next step."
+],
+[
+"Validation",
+"What validation do you have?",
+"Username: 3 to 30 letters, numbers, dots or underscores, and unique. A valid email. A password of at least 6 characters. Valid dates, and the end must be after the start. A comment of at most 500 characters."
+],
+[
+"Tolga",
+"Tolga, how did you test your part?",
+"I wrote 36 checks through the API and 8 checks on the database, and all of them passed before my pull request. Gyubin added 5 frontend tests for the history screen. We also have a Postman collection. And we tested the live site."
+],
+[
+"Front end",
+"Which React hooks did you use?",
+"Mostly useState: for the bookings, the history, the form and the logged-in user. useEffect runs code after the page shows, for example it loads the availability list and hides messages after a few seconds. useRef keeps a link to the dialog window, so the code can open it."
+],
+[
+"Slides",
+"Your slide says CORS and auth sync was a challenge. What happened?",
+"The front end and the API are two different sites on Render, so the API must accept requests from another site. That is CORS, and we turned it on in Express. The front end sends the JWT in the Authorization header. Our real problem was a wrong setting: after the first deploy, the front end called localhost. We fixed the API address on Render and built it again."
+],
+[
+"Slides",
+"What is an OpenAPI spec, and why write it first?",
+"It is one document that lists every route: the URL, what you send and what you get back. If we write it first, the front end and the back end agree before coding. In our project, two pull requests needed each other, the history and the username, so we had to merge them together."
+],
+[
+"Slides",
+"Which tests would you add?",
+"Today we have Tolga's 44 checks for the history, Gyubin's 5 React tests and a Postman collection. Next time we would test every protected route automatically, on every pull request."
+],
+[
+"Slides",
+"How would you add payments?",
+"With Stripe Checkout. The server creates a payment page for the booking. When the payment is done, Stripe tells our server, and the booking becomes confirmed."
+],
+[
+"Deploy",
+"Why is the site slow the first time?",
+"We use the free plan on Render. The server sleeps when nobody uses it, so the first request takes about 20 seconds. After that it is fast."
+],
+[
+"Deploy",
+"Where is the app deployed?",
+"The database is on MongoDB Atlas. The backend runs on Render as a web service, and the frontend is a static site on Render."
+],
+[
+"Models",
+"Why does a booking have both created and updated dates?",
+"Created shows when the booking was made, and it cannot change. Updated changes on every edit. The history then shows each change in detail."
+]
+];
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const qs = document.getElementById("qs"), q = document.getElementById("q"), count = document.getElementById("count");
+qs.innerHTML = Q.map(([t, s, a]) => `<details data-k="${esc((t + " " + s + " " + a).toLowerCase())}"><summary>${esc(s)} <span class="tag${t === "Tolga" ? " t" : ""}">· ${esc(t)}</span></summary><p>${esc(a)}</p></details>`).join("");
+const show = () => { const n = [...qs.children].filter(d => !d.hidden).length; count.textContent = n + " of " + Q.length + " questions"; };
+q.addEventListener("input", () => { const v = q.value.trim().toLowerCase(); for (const d of qs.children) d.hidden = !!v && !d.dataset.k.includes(v); show(); });
+document.getElementById("all").onclick = () => { for (const d of qs.children) if (!d.hidden) d.open = true; };
+document.getElementById("none").onclick = () => { for (const d of qs.children) d.open = false; };
+show();
+}
+</script>
+</body>
+</html>
