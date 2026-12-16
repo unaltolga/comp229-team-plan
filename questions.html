@@ -43,7 +43,6 @@
   summary::before { content: "+"; display: inline-block; width: 1.2rem; color: var(--teal); }
   details[open] summary::before { content: "\2212"; }
   .tag { font-weight: 400; color: var(--muted); font-size: 0.9rem; white-space: nowrap; }
-  .tag.t { color: var(--amber); font-weight: 700; }
   details p { margin: 0; padding: 0 1rem 1rem 2.2rem; }
   footer { margin-top: 2.5rem; color: var(--muted); font-size: 0.95rem; }
   code { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 0.9em; background: var(--code-bg); padding: 0.1em 0.35em; border-radius: 4px; overflow-wrap: anywhere; }
@@ -63,7 +62,7 @@
     <p class="count" id="count" aria-live="polite"></p>
   </div>
   <div id="qs"></div>
-  <footer>Answers come from our code (main branch, December 12) and our slides. Questions marked <b>Tolga</b> are about Tolga's own part.</footer>
+  <footer>Answers come from our code (main branch, December 12) and our slides.</footer>
 </div>
 <script>
 {
@@ -71,17 +70,12 @@ const Q = [
 [
 "Team",
 "What did each member do?",
-"Gyubin built the React front end. Yosuke built the Express routes with JWT login, and he put the app on Render. Juan worked on the booking features and the README. Yuhan tested the releases. Tolga was the project manager and built the public availability route, the booking history and the username."
+"Gyubin built the React front end. Yosuke built the Express routes with JWT login and put the app on Render. Juan worked on the booking features and the README. Yuhan tested the releases. Tolga was the project manager and built the public availability route, the booking history and the username."
 ],
 [
 "MERN",
 "What does MERN mean?",
 "MongoDB is the database. Express is the framework for our API. React is the front end. Node runs the server. All four use JavaScript."
-],
-[
-"Tolga",
-"Tolga, what was your role in the project?",
-"I was the project manager and a back-end developer. In Part 1, I added the public availability route and made the logo. In Part 2, I built the booking history and the username field."
 ],
 [
 "History",
@@ -169,11 +163,6 @@ const Q = [
 "Username: 3 to 30 letters, numbers, dots or underscores, and unique. A valid email. A password of at least 6 characters. Valid dates, and the end must be after the start. A comment of at most 500 characters."
 ],
 [
-"Tolga",
-"Tolga, how did you test your part?",
-"I wrote 36 checks through the API and 8 checks on the database, and all of them passed before my pull request. Gyubin added 5 frontend tests for the history screen. We also have a Postman collection. And we tested the live site."
-],
-[
 "Front end",
 "Which React hooks did you use?",
 "Mostly useState: for the bookings, the history, the form and the logged-in user. useEffect runs code after the page shows, for example it loads the availability list and hides messages after a few seconds. useRef keeps a link to the dialog window, so the code can open it."
@@ -216,7 +205,7 @@ const Q = [
 ];
 const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const qs = document.getElementById("qs"), q = document.getElementById("q"), count = document.getElementById("count");
-qs.innerHTML = Q.map(([t, s, a]) => `<details data-k="${esc((t + " " + s + " " + a).toLowerCase())}"><summary>${esc(s)} <span class="tag${t === "Tolga" ? " t" : ""}">· ${esc(t)}</span></summary><p>${esc(a)}</p></details>`).join("");
+qs.innerHTML = Q.map(([t, s, a]) => `<details data-k="${esc((t + " " + s + " " + a).toLowerCase())}"><summary>${esc(s)} <span class="tag">· ${esc(t)}</span></summary><p>${esc(a)}</p></details>`).join("");
 const show = () => { const n = [...qs.children].filter(d => !d.hidden).length; count.textContent = n + " of " + Q.length + " questions"; };
 q.addEventListener("input", () => { const v = q.value.trim().toLowerCase(); for (const d of qs.children) d.hidden = !!v && !d.dataset.k.includes(v); show(); });
 document.getElementById("all").onclick = () => { for (const d of qs.children) if (!d.hidden) d.open = true; };
